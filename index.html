@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Época de Lujo · La Corona de los Secretos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#5a0f1f; --wine-dark:#33060f; --wine-mid:#7b1a2e;
+  --ivory:#f6efe0; --ivory-dark:#e9dec6; --white:#fffdf9;
+  --gold:#b8935a; --ink:#2a1015;
+  --serif:'Cormorant Garamond',Georgia,serif; --display:'Cinzel',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);font-size:1.25rem;color:var(--ink);background:var(--ivory);line-height:1.7;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2rem;transition:.4s;color:var(--ivory)}
+nav.scrolled{background:rgba(51,6,15,.95);backdrop-filter:blur(8px);padding:.7rem 2rem;box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.logo{font-family:var(--display);letter-spacing:.25em;font-size:1rem}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:2rem;list-style:none;font-family:var(--display);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+nav ul a{position:relative;padding-bottom:4px}
+nav ul a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:.3s}
+nav ul a:hover::after{width:100%}
+.burger{display:none;background:none;border:0;color:inherit;font-size:1.6rem;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;color:var(--ivory);
+  background:radial-gradient(ellipse at 50% 30%,var(--wine-mid),var(--wine) 45%,var(--wine-dark));overflow:hidden;padding:7rem 1.5rem 5rem}
+#sparkles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:820px}
+.eyebrow{font-family:var(--display);font-size:.8rem;letter-spacing:.5em;color:var(--gold);text-transform:uppercase}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.1;margin:1.2rem 0;letter-spacing:.06em}
+.hero h1 em{display:block;font-family:var(--serif);font-size:.4em;letter-spacing:.3em;color:var(--gold);font-style:normal;margin:.3rem 0}
+.hero p.quote{font-style:italic;font-size:1.5rem;opacity:.9}
+.orn{display:flex;align-items:center;justify-content:center;gap:1rem;color:var(--gold);margin:1.6rem 0}
+.orn::before,.orn::after{content:"";height:1px;width:90px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+.btn{display:inline-block;font-family:var(--display);font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;padding:1rem 2.2rem;border:1px solid var(--gold);color:var(--ivory);background:transparent;cursor:pointer;transition:.35s;position:relative;overflow:hidden}
+.btn:hover{background:var(--gold);color:var(--wine-dark)}
+.btn.solid{background:var(--wine);border-color:var(--wine);color:var(--ivory)}
+.btn.solid:hover{background:var(--wine-dark);border-color:var(--wine-dark);color:var(--gold)}
+.scroll-hint{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:var(--gold);font-size:1.5rem;animation:bob 2s infinite;z-index:2}
+@keyframes bob{50%{transform:translate(-50%,10px)}}
+
+/* SECTIONS */
+section{padding:6rem 0}
+.title{text-align:center;margin-bottom:3.5rem}
+.title small{font-family:var(--display);letter-spacing:.4em;font-size:.75rem;color:var(--gold);text-transform:uppercase}
+.title h2{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,4vw,2.8rem);color:var(--wine);margin-top:.5rem;letter-spacing:.08em}
+
+/* BOOK */
+.book{background:var(--white)}
+.book-grid{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:4rem;align-items:center}
+.cover-wrap{perspective:1000px}
+.cover{position:relative;transition:transform .15s ease-out;transform-style:preserve-3d;box-shadow:0 30px 60px rgba(51,6,15,.4),0 0 0 1px rgba(184,147,90,.5)}
+.cover img{width:100%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.25) 50%,transparent 60%);background-size:250% 100%;background-position:100% 0;transition:background-position .8s}
+.cover:hover::after{background-position:0 0}
+.book-info h3{font-family:var(--display);font-weight:400;color:var(--wine);font-size:2rem;letter-spacing:.05em}
+.tag{font-style:italic;color:var(--wine-mid);font-size:1.4rem;margin:.5rem 0 1.5rem}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.8rem 0;border-top:1px solid var(--ivory-dark);border-bottom:1px solid var(--ivory-dark);padding:1.2rem 0}
+.meta div span{display:block;font-family:var(--display);font-size:.65rem;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+.meta div b{font-weight:500;font-size:1.15rem}
+
+/* STORES */
+.store-box{margin-top:2rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.tab{font-family:var(--display);font-size:.7rem;letter-spacing:.18em;padding:.6rem 1.1rem;border:1px solid var(--wine);background:transparent;color:var(--wine);cursor:pointer;transition:.3s}
+.tab.active,.tab:hover{background:var(--wine);color:var(--ivory)}
+.store-panel{background:var(--ivory);border-left:3px solid var(--gold);padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.price{font-family:var(--display);font-size:1.5rem;color:var(--wine)}
+.price small{display:block;font-family:var(--serif);font-size:.95rem;color:#7a5b60;letter-spacing:0}
+
+/* SYNOPSIS */
+.synopsis{background:linear-gradient(180deg,var(--wine) 0,var(--wine-dark) 100%);color:var(--ivory);text-align:center}
+.synopsis .title h2{color:var(--ivory)}
+.synopsis p{max-width:760px;margin:0 auto 1.4rem}
+.synopsis .big{font-size:1.6rem;font-style:italic;color:var(--gold)}
+.drop::first-letter{font-family:var(--display);font-size:3.6rem;float:left;line-height:.9;padding:.3rem .6rem 0 0;color:var(--gold)}
+
+/* CHARACTERS */
+.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem}
+.char{background:var(--white);padding:2.2rem 1.6rem;text-align:center;border:1px solid var(--ivory-dark);transition:.4s;position:relative}
+.char:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(90,15,31,.15);border-color:var(--gold)}
+.char .mono{width:70px;height:70px;border-radius:50%;margin:0 auto 1rem;display:grid;place-items:center;background:var(--wine);color:var(--gold);font-family:var(--display);font-size:1.5rem;box-shadow:0 0 0 4px var(--white),0 0 0 5px var(--gold)}
+.char h4{font-family:var(--display);font-weight:400;color:var(--wine);letter-spacing:.08em;font-size:1.05rem}
+.char em{display:block;color:var(--gold);font-size:1rem;margin-bottom:.6rem}
+.char p{font-size:1.05rem;line-height:1.5}
+
+/* ARTICLES */
+.articles{background:var(--white)}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.art{border:1px dashed var(--gold);padding:2.5rem 1.8rem;text-align:center;background:var(--ivory);min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:.4s}
+.art:hover{background:var(--wine);color:var(--ivory)}
+.art:hover h4{color:var(--ivory)}
+.art .seal{font-size:2rem;color:var(--gold);margin-bottom:.8rem}
+.art h4{font-family:var(--display);font-weight:400;color:var(--wine);letter-spacing:.1em;margin-bottom:.5rem}
+.art span{font-style:italic;opacity:.8}
+
+/* FOOTER */
+footer{background:var(--wine-dark);color:var(--ivory);text-align:center;padding:4rem 1.5rem 2.5rem}
+footer .logo{font-size:1.4rem;margin-bottom:.8rem}
+footer p{opacity:.7;font-size:1rem}
+.flinks{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin:1.5rem 0;font-family:var(--display);font-size:.7rem;letter-spacing:.2em}
+.flinks a:hover{color:var(--gold)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:800px){
+  .book-grid{grid-template-columns:1fr;gap:2.5rem}
+  .cover-wrap{max-width:300px;margin:0 auto}
+  .burger{display:block}
+  nav ul{position:fixed;inset:0 0 0 30%;background:var(--wine-dark);flex-direction:column;justify-content:center;align-items:center;gap:2rem;transform:translateX(100%);transition:.4s}
+  nav ul.open{transform:none}
+  section{padding:4rem 0}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#inicio" class="logo">ÉPOCA <span>de</span> LUJO</a>
+  <button class="burger" id="burger" aria-label="Menú">☰</button>
+  <ul id="menu">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#libro">El Libro</a></li>
+    <li><a href="#sinopsis">Sinopsis</a></li>
+    <li><a href="#personajes">Personajes</a></li>
+    <li><a href="#articulos">Artículos</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="inicio">
+  <canvas id="sparkles"></canvas>
+  <div class="hero-inner">
+    <div class="eyebrow">Época de Lujo presenta</div>
+    <h1>La Corona <em>de los</em> Secretos</h1>
+    <div class="orn">❦</div>
+    <p class="quote">«En este palacio, la sangre real no garantiza la lealtad».</p>
+    <p style="margin:1rem 0 2.2rem;opacity:.8;letter-spacing:.15em;font-size:1rem">UNA NOVELA DE ROMANCE, INTRIGA Y TRAICIÓN</p>
+    <a href="#libro" class="btn">Descubrir la novela</a>
+  </div>
+  <div class="scroll-hint">⌄</div>
+</header>
+
+<section class="book" id="libro">
+  <div class="wrap">
+    <div class="title rv"><small>La novela</small><h2>El Libro</h2></div>
+    <div class="book-grid">
+      <div class="cover-wrap rv">
+        <div class="cover" id="cover"><img src="portada.jpg" alt="Portada de La Corona de los Secretos"></div>
+      </div>
+      <div class="book-info rv">
+        <h3>La Corona de los Secretos</h3>
+        <p class="tag">En este palacio, la sangre real no garantiza la lealtad.</p>
+        <p>Una historia de romance, poder, secretos dinásticos y traición en el Imperio de Saint-Rose, año 1875.</p>
+        <div class="meta">
+          <div><span>Autor</span><b>Época</b></div>
+          <div><span>Idioma</span><b>Español</b></div>
+          <div><span>Género</span><b>Novela histórica romántica</b></div>
+          <div><span>Formato</span><b>Amazon Kindle / Libro</b></div>
+        </div>
+
+        <div class="store-box">
+          <div class="tabs" id="tabs"></div>
+          <div class="store-panel" id="panel"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="synopsis" id="sinopsis">
+  <div class="wrap">
+    <div class="title rv"><small>Sinopsis</small><h2>Bienvenido al Imperio de Saint-Rose</h2></div>
+    <p class="drop rv">El Imperio de Saint-Rose siempre ha pertenecido a la Casa de Montclare. Durante generaciones, sus emperadores han protegido una corona construida sobre alianzas, ambición y secretos familiares.</p>
+    <p class="rv">Pero en 1875, la muerte repentina del emperador Alexander IV amenaza con cambiarlo todo.</p>
+    <p class="rv">Grace de Montclare, una joven princesa de veintidós años, está destinada a convertirse en la nueva emperatriz. Sin embargo, poco después de la muerte de su padre, descubre un documento que revela una verdad que alguien ha intentado borrar durante décadas: un heredero desaparecido cuya existencia podría destruir su derecho al trono.</p>
+    <p class="rv">Mientras el Consejo Imperial conspira por el control del imperio, Grace debe mantener su compromiso con el príncipe de Norhaven, una alianza matrimonial que podría evitar una guerra.</p>
+    <p class="rv">Pero su destino se complica cuando Adrian de Varenne, un hombre reservado que parece conocer demasiado sobre el pasado de su familia, comienza a acercarse a ella.</p>
+    <p class="rv">Entre bailes imperiales, rivalidades aristocráticas, cartas secretas, traiciones y un amor prohibido, Grace descubrirá que los mayores peligros no siempre vienen de los enemigos del imperio.</p>
+    <div class="orn rv">❦</div>
+    <p class="big rv">A veces, se esconden entre las personas que más amamos.</p>
+    <p class="rv" style="font-family:var(--display);letter-spacing:.2em;font-size:.95rem">Aquí, nadie está libre de secretos.</p>
+  </div>
+</section>
+
+<section id="personajes">
+  <div class="wrap">
+    <div class="title rv"><small>La corte</small><h2>Personajes</h2></div>
+    <div class="chars">
+      <div class="char rv"><div class="mono">G</div><h4>Grace de Montclare</h4><em>La princesa heredera</em><p>Veintidós años y una corona que podría no pertenecerle.</p></div>
+      <div class="char rv"><div class="mono">A</div><h4>Adrian de Varenne</h4><em>El hombre reservado</em><p>Sabe demasiado sobre el pasado de su familia.</p></div>
+      <div class="char rv"><div class="mono">N</div><h4>Príncipe de Norhaven</h4><em>La alianza</em><p>Un compromiso que podría evitar una guerra.</p></div>
+      <div class="char rv"><div class="mono">IV</div><h4>Alexander IV</h4><em>El emperador</em><p>Su muerte repentina lo cambia todo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="articles" id="articulos">
+  <div class="wrap">
+    <div class="title rv"><small>Próximamente</small><h2>Artículos</h2></div>
+    <div class="art-grid" id="artGrid">
+      <!-- Para agregar un artículo, copia un bloque <article class="art"> -->
+      <article class="art rv"><div class="seal">✦</div><h4>Muy pronto</h4><span>Aquí aparecerá tu próximo artículo.</span></article>
+      <article class="art rv"><div class="seal">✦</div><h4>Muy pronto</h4><span>Historias, secretos y curiosidades de la época.</span></article>
+      <article class="art rv"><div class="seal">✦</div><h4>Muy pronto</h4><span>Un nuevo capítulo se está escribiendo.</span></article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">ÉPOCA <span>de</span> LUJO</div>
+  <div class="orn">❦</div>
+  <div class="flinks">
+    <a href="#libro">EL LIBRO</a><a href="#sinopsis">SINOPSIS</a><a href="#personajes">PERSONAJES</a><a href="#articulos">ARTÍCULOS</a>
+  </div>
+  <p>© <span id="year"></span> Época de Lujo. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+/* ===== TIENDAS: edita aquí los precios ===== */
+const ASIN="B0HW2GXWD6";
+const stores=[
+  {flag:"🇺🇸",name:"Estados Unidos",url:`https://www.amazon.com/dp/${ASIN}`,price:""},
+  {flag:"🇲🇽",name:"México",url:`https://www.amazon.com.mx/dp/${ASIN}`,price:""},
+  {flag:"🇨🇦",name:"Canadá",url:`https://www.amazon.ca/dp/${ASIN}`,price:""},
+  {flag:"🇧🇷",name:"Brasil",url:`https://www.amazon.com.br/dp/${ASIN}`,price:""}
+];
+const tabs=document.getElementById("tabs"),panel=document.getElementById("panel");
+function show(i){
+  const s=stores[i];
+  [...tabs.children].forEach((t,j)=>t.classList.toggle("active",i===j));
+  panel.style.animation="none";panel.offsetHeight;panel.style.animation="";
+  panel.innerHTML=`<div class="price">${s.price||"Ver precio"}<small>Disponible en Amazon ${s.name}</small></div>
+  <a class="btn solid" href="${s.url}" target="_blank" rel="noopener">Comprar en Amazon ${s.flag}</a>`;
+}
+stores.forEach((s,i)=>{
+  const b=document.createElement("button");b.className="tab";b.textContent=`${s.flag} ${s.name}`;
+  b.onclick=()=>show(i);tabs.appendChild(b);
+});
+show(0);
+
+/* Nav */
+const nav=document.getElementById("nav"),menu=document.getElementById("menu");
+addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>60));
+document.getElementById("burger").onclick=()=>menu.classList.toggle("open");
+menu.querySelectorAll("a").forEach(a=>a.onclick=()=>menu.classList.remove("open"));
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* Reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)*.08+"s";io.observe(el)});
+
+/* Cover 3D tilt */
+const cover=document.getElementById("cover");
+cover.addEventListener("mousemove",e=>{
+  const r=cover.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  cover.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg) scale(1.03)`;
+});
+cover.addEventListener("mouseleave",()=>cover.style.transform="");
+
+/* Golden sparkles */
+const cv=document.getElementById("sparkles"),ctx=cv.getContext("2d");let W,H,ps=[];
+function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+size();addEventListener("resize",size);
+for(let i=0;i<70;i++)ps.push({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*1.8+.4,v:Math.random()*.4+.1,a:Math.random()*6.28});
+(function loop(){
+  ctx.clearRect(0,0,W,H);
+  ps.forEach(p=>{
+    p.y-=p.v;p.a+=.03;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+    ctx.beginPath();ctx.arc(p.x%W,p.y,p.r,0,6.28);
+    ctx.fillStyle=`rgba(212,175,110,${.35+Math.sin(p.a)*.35})`;ctx.fill();
+  });
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
